@@ -29,6 +29,7 @@ import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { PinLock } from "../components/mindora/PinLock";
+import { useSampleDataLink } from "../lib/sample-data";
 import { AppProvider } from "../lib/store";
 import { palette } from "../lib/theme";
 
@@ -69,6 +70,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  useSampleDataLink();
   const [fontsLoaded, fontsFailed] = useFonts({
     PlusJakartaSans_400Regular,
     PlusJakartaSans_500Medium,

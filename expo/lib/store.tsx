@@ -6,6 +6,7 @@ import { getProfile, updateProfile, type GetProfileOutput } from "./api.gen";
 import { isBackendAvailable } from "./lovable-api";
 import { dayKey, type Energy, type MoodId } from "./moods";
 import { readPin, writePin } from "./pin-store";
+import { sampleAccount, sampleSaved, useSampleData } from "./sample-data";
 import { useSession } from "./supabase-auth";
 
 export type Entry = { id: string; date: string; mood: MoodId; note: string; voiceSeconds?: number; sample?: boolean };
@@ -113,6 +114,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [profileState, setProfileState] = useState<Store["profileState"]>("idle");
   const [profileTick, setProfileTick] = useState(0);
   const loaded = useRef(false);
+  // Sample-data mode (store screenshots): made-up records held in memory, never written to the phone.
+  const sample = useSampleData();
+  const [demo, setDemo] = useState<Saved | null>(null);
+  useEffect(() => setDemo(sample ? sampleSaved() : null), [sample]);
+  const data = sample && demo ? demo : saved;
 
   useEffect(() => {
     Promise.all([AsyncStorage.getItem(STORAGE_KEY).catch(() => null), readPin()]).then(([raw, storedPin]) => {
@@ -137,8 +143,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [saved]);
 
   useEffect(() => {
-    if (ready) colorScheme.set(saved.appearance);
-  }, [ready, saved.appearance]);
+    if (ready) colorScheme.set(data.appearance);
+  }, [ready, data.appearance]);
 
   const userId = session?.user.id ?? null;
   useEffect(() => {
@@ -168,21 +174,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [userId, profileTick]);
 
-  const patch = useCallback((fn: (s: Saved) => Saved) => setSaved(fn), []);
+  const patch = useCallback(
+    (fn: (s: Saved) => Saved) => (sample ? setDemo((d) => (d ? fn(d) : d)) : setSaved(fn)),
+    [sample],
+  );
 
   const store = useMemo<Store>(() => {
     const today = dayKey(new Date());
-    const signedIn = !!session;
+    const signedIn = sample || !!session;
     const metaName = typeof session?.user.user_metadata?.display_name === "string" ? session.user.user_metadata.display_name : "";
     return {
-      ...saved,
+      ...data,
       ready: ready && !loading,
       signedIn,
-      entered: signedIn || saved.guest,
-      email: session?.user.email ?? null,
-      name: (signedIn ? profile?.displayName || metaName : saved.guestName) || "friend",
-      profile,
-      profileState,
+      entered: signedIn || data.guest,
+      email: sample ? sampleAccount.email : (session?.user.email ?? null),
+      name: sample ? sampleAccount.profile.displayName : (signedIn ? profile?.displayName || metaName : data.guestName) || "friend",
+      profile: sample ? sampleAccount.profile : profile,
+      profileState: sample ? "ready" : profileState,
       reloadProfile: () => setProfileTick((t) => t + 1),
       saveProfile: async (change) => {
         const before = profile;
@@ -195,10 +204,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
           throw error;
         }
       },
-      todayMood: saved.checkins[today] ?? null,
-      hasSamples: saved.entries.some((e) => e.sample) || saved.memories.some((m) => m.sample),
+      todayMood: data.checkins[today] ?? null,
+      hasSamples: data.entries.some((e) => e.sample) || data.memories.some((m) => m.sample),
       pin,
-      locked,
+      locked: locked && !sample,
       unlock: (attempt) => {
         if (attempt !== pin) return false;
         setLocked(false);
@@ -219,7 +228,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           checkins: s.checkins[dayKey(new Date())] ? s.checkins : { ...s.checkins, [dayKey(new Date())]: e.mood },
         })),
       removeEntry: (id) => {
-        const found = saved.entries.find((e) => e.id === id);
+        const found = data.entries.find((e) => e.id === id);
         patch((s) => ({ ...s, entries: s.entries.filter((e) => e.id !== id) }));
         return found;
       },
@@ -227,7 +236,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         patch((s) => ({ ...s, entries: [...s.entries, e].sort((a, b) => b.date.localeCompare(a.date)) })),
       setEnergy: (energy) => patch((s) => ({ ...s, energy })),
       toggleStep: (id) => {
-        const done = !(saved.stepsDone[today] ?? []).includes(id);
+        const done = !(data.stepsDone[today] ?? []).includes(id);
         patch((s) => {
           const list = s.stepsDone[today] ?? [];
           return { ...s, stepsDone: { [today]: done ? [...list, id] : list.filter((x) => x !== id) } };
@@ -243,7 +252,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           return { ...s, checkins, entries: s.entries.filter((e) => !e.sample), memories: s.memories.filter((m) => !m.sample) };
         }),
     };
-  }, [saved, ready, loading, session, profile, profileState, pin, locked, patch]);
+  }, [data, sample, ready, loading, session, profile, profileState, pin, locked, patch]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
