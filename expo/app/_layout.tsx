@@ -1,7 +1,15 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from "@expo-google-fonts/instrument-serif";
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+} from "@expo-google-fonts/plus-jakarta-sans";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -19,6 +27,10 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { PinLock } from "../components/mindora/PinLock";
+import { AppProvider } from "../lib/store";
+import { palette } from "../lib/theme";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -57,6 +69,30 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded, fontsFailed] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    InstrumentSerif_400Regular,
+    InstrumentSerif_400Regular_Italic,
+  });
+  const ground = palette[scheme].background;
+  const bar = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerBackTitle: "Back",
+    headerTintColor: palette[scheme].sageInk,
+    headerTitleStyle: { color: palette[scheme].foreground },
+    headerStyle: Platform.OS === "web" ? { backgroundColor: ground } : undefined,
+    contentStyle: { backgroundColor: ground },
+  };
+  const sheet = {
+    ...bar,
+    presentation: "formSheet" as const,
+    sheetAllowedDetents: "fitToContents" as const,
+    sheetGrabberVisible: true,
+  };
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +107,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || (!fontsLoaded && !fontsFailed)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -85,14 +121,30 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <AppProvider>
+                  <LovableApiGate>
+                    <ExpandHost>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          contentStyle: { backgroundColor: ground },
+                          ...platformStackOptions,
+                        }}
+                      >
+                        <Stack.Screen name="index" />
+                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen name="auth" options={{ ...bar, title: "" }} />
+                        <Stack.Screen name="settings" options={{ ...bar, title: "Settings" }} />
+                        <Stack.Screen name="privacy" options={{ ...bar, title: "Privacy" }} />
+                        <Stack.Screen name="sos" options={{ ...sheet, title: "You are not alone" }} />
+                        <Stack.Screen name="journal-new" options={{ ...sheet, title: "New entry" }} />
+                        <Stack.Screen name="jar-new" options={{ ...sheet, title: "A good moment" }} />
+                        <Stack.Screen name="pin" options={{ ...sheet, title: "Set a PIN" }} />
+                      </Stack>
+                    </ExpandHost>
+                    <PinLock />
+                  </LovableApiGate>
+                </AppProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>
