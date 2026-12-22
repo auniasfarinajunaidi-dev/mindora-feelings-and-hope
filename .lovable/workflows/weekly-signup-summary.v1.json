@@ -1,0 +1,139 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.1.0",
+  "workflowId": "weekly-signup-summary",
+  "description": "Emails the project's owner how many people joined MINDORA in the last 7 days.",
+  "workflowVersion": "v1",
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "joined": {
+        "type": "number"
+      },
+      "sent": {
+        "type": "boolean"
+      },
+      "total": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "joined",
+      "total",
+      "sent"
+    ],
+    "type": "object"
+  },
+  "triggers": [
+    {
+      "id": "weekly-signup-summary",
+      "schedule": {
+        "cadence": {
+          "weekly": {
+            "days": [
+              "WORKFLOW_MANIFEST_WEEKDAY_V1_MONDAY"
+            ],
+            "hours": [
+              9
+            ]
+          }
+        },
+        "timeZone": "Asia/Kuala_Lumpur",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": false,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "read-time",
+        "now": {
+          "stepId": "read-time",
+          "description": "Notes the time the summary starts, so the 7 days are counted from one fixed moment."
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "Helper calls and dynamic expressions are not followed",
+        "unknown": {}
+      },
+      {
+        "id": "node-2",
+        "label": "Helper calls and dynamic expressions are not followed",
+        "unknown": {}
+      },
+      {
+        "id": "node-3",
+        "label": "Helper calls and dynamic expressions are not followed",
+        "unknown": {}
+      },
+      {
+        "id": "node-4",
+        "label": "Count new sign-ups",
+        "step": {
+          "stepId": "count-signups",
+          "description": "Counts the MINDORA accounts created in the last 7 days, and all accounts.\n- Includes accounts whose email is not confirmed yet.\n- Reads numbers only: no names, emails or anything people wrote.\n- Journal entries, check-ins, steps and jar moments stay on each phone and are never read.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 1000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      },
+      {
+        "id": "node-5",
+        "label": "Email the weekly summary",
+        "step": {
+          "stepId": "email-summary",
+          "description": "Emails the project's owner the two numbers as a plain notification from Lovable.\n- Goes only to the address the owner signs in to Lovable with.\n- Sends in quiet weeks too, saying nobody new joined.\n- Sends at most one email for the same day, even when the step is retried.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 1000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      },
+      {
+        "source": "node-1",
+        "target": "node-2",
+        "order": {}
+      },
+      {
+        "source": "node-2",
+        "target": "node-3",
+        "order": {}
+      },
+      {
+        "source": "node-3",
+        "target": "node-4",
+        "order": {}
+      },
+      {
+        "source": "node-4",
+        "target": "node-5",
+        "order": {}
+      }
+    ],
+    "diagnostics": [
+      "Helper calls and dynamic expressions are not followed"
+    ]
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
