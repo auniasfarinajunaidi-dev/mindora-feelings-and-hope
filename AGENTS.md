@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## MINDORA architecture
+- The product is the Expo app in `expo/`; the TanStack Start app at the root is only its backend. Why: the owner asked for an iPhone and Android app.
+- Phone code reaches account data only through operations in `src/routes/api/public/` via `expo/lib/api.gen.ts`. Why: installed builds depend on that contract.
+- On-device data lives in one AsyncStorage document owned by `expo/lib/store.tsx`; the PIN goes through `expo/lib/pin-store`. Why: one place to change what is kept.
+- Pure rules (mood suggestions, steps, greeting) live in `expo/lib/moods.ts` with `bun test` beside them.
+- NativeWind `className` does not apply on Reanimated `Animated.*` views here; style them with `style`.

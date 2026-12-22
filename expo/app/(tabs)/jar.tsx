@@ -37,7 +37,7 @@ function Orb({ index }: { index: number }) {
   const t = useSharedValue(0);
   const still = useReduceMotion();
   // Spread through the jar's belly by a fixed pattern, so each memory keeps its place.
-  const x = 0.24 + ((index * 0.381) % 1) * 0.5;
+  const x = 0.33 + ((index * 0.381) % 1) * 0.34;
   const y = 0.84 - ((index * 0.618) % 1) * 0.44;
   const size = 14 + (index % 3) * 4;
   const color = TONES[index % TONES.length];
@@ -58,7 +58,7 @@ function Orb({ index }: { index: number }) {
         style,
       ]}
     >
-      <View style={{ width: size * 0.36, height: size * 0.36, borderRadius: size, backgroundColor: "rgba(255,255,255,0.85)" }} />
+      <View style={{ width: size * 0.22, height: size * 0.22, borderRadius: size, backgroundColor: "rgba(255,255,255,0.7)" }} />
     </Animated.View>
   );
 }
