@@ -5,3 +5,4 @@
 - [x] Screens: welcome, Home, Journal, Vent, Steps, Jar, Settings, SOS
 - [ ] Real voice recording in Journal (currently a preview, as requested)
 - [ ] Check on a real iPhone/Android; only Quick view was checked
+- [x] Workflow: weekly sign-up summary emailed to the owner (Mondays 9am Kuala Lumpur; runs once published)

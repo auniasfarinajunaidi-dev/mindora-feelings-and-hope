@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,26 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,20 +62,30 @@ export interface FileRoutesById {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/api/public/account' | '/api/public/profile' | '/api/public/version'
+    | '/'
+    | '/api/public/account'
+    | '/api/public/profile'
+    | '/api/public/version'
+    | '/api/workflows/$workflowId/steps'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/api/public/account' | '/api/public/profile' | '/api/public/version'
+    | '/'
+    | '/api/public/account'
+    | '/api/public/profile'
+    | '/api/public/version'
+    | '/api/workflows/$workflowId/steps'
   id:
     | '__root__'
     | '/'
     | '/api/public/account'
     | '/api/public/profile'
     | '/api/public/version'
+    | '/api/workflows/$workflowId/steps'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -74,6 +93,7 @@ export interface RootRouteChildren {
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicProfileRoute: typeof ApiPublicProfileRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -106,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -114,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicProfileRoute: ApiPublicProfileRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

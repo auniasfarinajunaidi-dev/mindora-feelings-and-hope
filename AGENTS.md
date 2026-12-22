@@ -35,3 +35,4 @@ use the editor.
 - On-device data lives in one AsyncStorage document owned by `expo/lib/store.tsx`; the PIN goes through `expo/lib/pin-store`. Why: one place to change what is kept.
 - Pure rules (mood suggestions, steps, greeting) live in `expo/lib/moods.ts` with `bun test` beside them.
 - NativeWind `className` does not apply on Reanimated `Animated.*` views here; style them with `style`.
+- Recurring and background work lives in `src/lib/workflows/<workflow-id>/` as App Workflows, with side effects in a sibling `*.server.ts`. Why: Lovable runs and schedules them; no cron jobs or polling routes.
