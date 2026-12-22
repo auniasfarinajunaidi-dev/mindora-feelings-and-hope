@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "MINDORA: Mental Wellness",
+        "subtitle": "Journal, Vent & Calm Anxiety",
+        "description": "Give your thoughts a safe place to land.\n\nMINDORA is a private space for checking in with yourself. Write in your journal when you want to reflect, vent when emotions run high, and keep small good moments in a jar you can revisit on harder days.\n\nWHAT YOU CAN DO\n\nJournal: Capture your thoughts and feelings in a calm, uncluttered space.\n\nVent: Let it all out without judgment when something is weighing on you.\n\nJar: Save moments worth remembering and return to them whenever you need a lift.\n\nSteps: Follow simple guided steps that help you move forward.\n\nSOS: Reach for quick support when you need it most.\n\nYOUR PRIVACY MATTERS\n\nProtect your entries with a PIN. Your appearance and privacy preferences are easy to adjust in settings.\n\nDownload MINDORA and take a quiet minute for yourself today.",
+        "keywords": [
+          "diary",
+          "mood",
+          "stress",
+          "gratitude",
+          "selfcare",
+          "mindfulness",
+          "relax",
+          "feelings",
+          "therapy",
+          "reflection",
+          "private"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "MINDORA: Journal & Self-Care",
+        "shortDescription": "A private space to journal, vent, and steady your mind when life feels heavy.",
+        "fullDescription": "MINDORA is a private mental wellness companion built for the moments when your mind feels full. It brings journaling, venting, and simple coping tools together in one calm place.\n\nWrite freely in the journal to sort through your day, track how you feel, and notice patterns over time. When emotions run high, the vent space lets you release what is on your mind without judgment, with nobody watching.\n\nGood moments deserve to be kept. Add them to your jar, then open it on a rough day to remember what has gone right. Guided steps break the way forward into small, manageable actions, and a quick SOS screen is ready when you need support fast.\n\nPrivacy comes first. Lock your entries behind a PIN, choose how the app looks, and review your privacy options in settings.\n\nWhether you want to manage stress, ease anxious thoughts, build a gratitude habit, or simply reflect, this self-care tool keeps things gentle and uncluttered.\n\nInstall MINDORA and give yourself a few quiet minutes today."
+      }
+    }
+  }
+}
