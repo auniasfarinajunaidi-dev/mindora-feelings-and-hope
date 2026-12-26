@@ -97,8 +97,7 @@ function Index() {
       </section>
 
       <footer className="text-muted-foreground mx-auto max-w-xl px-6 pb-16 text-center text-sm">
-        MINDORA lives on your phone. If you just confirmed your email, go back to the app and log
-        in.
+        {"\n"}
       </footer>
     </main>
   );
