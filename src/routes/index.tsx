@@ -73,7 +73,7 @@ function Index() {
           A calm phone app for mood check-ins, journaling, letting go and small daily steps.
         </p>
         <p className="border-border bg-card text-foreground mt-8 inline-block rounded-full border px-5 py-2.5 text-sm font-medium">
-          Made for iPhone and Android
+          Made for Android
         </p>
       </section>
 
