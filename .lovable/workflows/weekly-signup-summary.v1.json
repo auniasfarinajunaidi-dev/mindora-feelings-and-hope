@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "sdkVersion": "1.1.0",
+  "sdkVersion": "1.4.0",
   "workflowId": "weekly-signup-summary",
   "description": "Emails the project's owner how many people joined MINDORA in the last 7 days.",
   "workflowVersion": "v1",
@@ -49,7 +49,7 @@
   "graph": {
     "source": "inferred",
     "scope": "handler",
-    "complete": false,
+    "complete": true,
     "nodes": [
       {
         "id": "node-0",
@@ -61,21 +61,6 @@
       },
       {
         "id": "node-1",
-        "label": "Helper calls and dynamic expressions are not followed",
-        "unknown": {}
-      },
-      {
-        "id": "node-2",
-        "label": "Helper calls and dynamic expressions are not followed",
-        "unknown": {}
-      },
-      {
-        "id": "node-3",
-        "label": "Helper calls and dynamic expressions are not followed",
-        "unknown": {}
-      },
-      {
-        "id": "node-4",
         "label": "Count new sign-ups",
         "step": {
           "stepId": "count-signups",
@@ -89,7 +74,7 @@
         }
       },
       {
-        "id": "node-5",
+        "id": "node-2",
         "label": "Email the weekly summary",
         "step": {
           "stepId": "email-summary",
@@ -113,26 +98,9 @@
         "source": "node-1",
         "target": "node-2",
         "order": {}
-      },
-      {
-        "source": "node-2",
-        "target": "node-3",
-        "order": {}
-      },
-      {
-        "source": "node-3",
-        "target": "node-4",
-        "order": {}
-      },
-      {
-        "source": "node-4",
-        "target": "node-5",
-        "order": {}
       }
     ],
-    "diagnostics": [
-      "Helper calls and dynamic expressions are not followed"
-    ]
+    "diagnostics": []
   },
   "current": true,
   "routePath": "/api/workflows"
