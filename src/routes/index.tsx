@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { QRCodeSVG } from "qrcode.react";
 
 import homeShot from "@/assets/mindora-home.jpg.asset.json";
 import jarShot from "@/assets/mindora-jar.jpg.asset.json";
@@ -11,6 +12,8 @@ const TITLE = "MINDORA — A quiet place for your mind";
 const DESCRIPTION =
   "See MINDORA, a calm phone app for mood check-ins, journaling, letting go and small daily steps.";
 const SHARE_IMAGE = `${SITE}${shareImage.url}`;
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=app.p344362e4936e4fb69c396223f92e12b1";
 
 const SCREENS = [
   {
@@ -96,9 +99,37 @@ function Index() {
         </ul>
       </section>
 
-      <footer className="text-muted-foreground mx-auto max-w-xl px-6 pb-16 text-center text-sm">
-        {"\n"}
-      </footer>
+      <section
+        aria-labelledby="download-heading"
+        className="mx-auto max-w-xl px-6 pb-20 text-center"
+      >
+        <div className="border-border bg-card rounded-[2rem] border px-6 py-10 shadow-[0_8px_30px_rgb(0,0,0,0.05)]">
+          <h2 id="download-heading" className="text-foreground font-serif text-3xl italic">
+            Get MINDORA on Google Play
+          </h2>
+          <p className="text-muted-foreground mt-2 text-sm">
+            Scan this code with your Android phone's camera.
+          </p>
+          <div className="mx-auto mt-6 w-fit rounded-2xl bg-white p-4">
+            <QRCodeSVG
+              value={PLAY_STORE_URL}
+              size={184}
+              level="M"
+              bgColor="#ffffff"
+              fgColor="#2c302e"
+              title="QR code to download MINDORA from Google Play"
+            />
+          </div>
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="bg-primary text-primary-foreground mt-6 inline-block rounded-full px-6 py-3 text-sm font-semibold transition-transform active:scale-95"
+          >
+            Open in Google Play
+          </a>
+        </div>
+      </section>
     </main>
   );
 }
